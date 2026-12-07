@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#09090d">
-  <meta name="description" content="سینامو؛ دنیای فیلم و سریال همیشه همراه شما. تماشای آنلاین و دانلود برای تماشای آفلاین.">
-  <title>سینامو | دنیای فیلم و سریال</title>
+  <meta name="description" content="در سینامو به بیش از ۴۰ هزار فیلم، سریال و انیمیشن ایرانی و خارجی دسترسی داشته باشید. دانلود و تماشای آفلاین، دوبله و زیرنویس و جدیدترین آثار در ژانرهای متنوع.">
+  <title>سینامو | تماشای فیلم، سریال و انیمیشن با دوبله و زیرنویس</title>
   <link rel="icon" href="https://play-lh.googleusercontent.com/49NYcY2Te70CmZfSwo1Q8iqD-AcrV7PEapzDWKNzkQy5Old6-GxbzvXW3XW8QUlfsWLqnH-hPKD4niLcoJq5GA=w96-h96" type="image/png">
   <link rel="apple-touch-icon" href="https://play-lh.googleusercontent.com/49NYcY2Te70CmZfSwo1Q8iqD-AcrV7PEapzDWKNzkQy5Old6-GxbzvXW3XW8QUlfsWLqnH-hPKD4niLcoJq5GA=w180-h180">
   <link rel="preconnect" href="https://play-lh.googleusercontent.com">
@@ -13,6 +13,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
+  .gallery-lightbox,
+.gallery-lightbox button,
+.screen-tooltip {
+    font-family: "Vazirmatn", Tahoma, sans-serif; 
+}
     :root{--bg:#08080c;--panel:#111116;--red:#f32638;--red2:#a80e20;--muted:#aaa7b2;--white:#fff;--line:#ffffff16}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:"Vazirmatn",Tahoma,sans-serif;overflow-x:hidden}
     body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 80% 12%,#5b0a172b,transparent 36%),radial-gradient(ellipse at 8% 55%,#a10e2018,transparent 35%),linear-gradient(180deg,#0b0a10,#08080c 55%)}
@@ -62,24 +67,79 @@
 
     @media(max-width:800px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding:55px 0 20px;text-align:center}.lead{margin:auto}.actions,.meta{justify-content:center}.visual{min-height:420px}.poster{width:235px}.phone{width:145px;right:8%}.features{grid-template-columns:1fr 1fr}.screens{grid-template-columns:1fr 1fr}.screens img{height:300px}.banner{display:block;text-align:center}.banner .btn{margin-top:22px}}
     @media(max-width:480px){.wrap{width:min(100% - 28px,1160px)}.brand{font-size:19px}.hero{padding-top:42px}h1{font-size:43px}.lead{font-size:14px}.visual{min-height:365px}.poster{width:205px}.phone{width:120px}.float-tag{font-size:11px;left:-3px}.features{grid-template-columns:1fr}.screens img{height:245px}.section{padding:60px 0}.banner{padding:28px 20px}.banner h2{font-size:25px}.foot{flex-direction:column;text-align:center}}
+
+    /* گالری تصاویر و نمایشگر بزرگ‌نمایی */
+    .screens .screen-item{position:relative;display:block;width:100%;padding:0;border:0;background:none;border-radius:18px;cursor:zoom-in;text-align:inherit;isolation:isolate}
+    .screens .screen-item img{display:block;width:100%;height:360px;object-fit:cover;border-radius:18px;border:1px solid #ffffff25;box-shadow:0 18px 45px #0008;transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .35s,box-shadow .35s,border-color .35s}
+    .screens .screen-item:hover img,.screens .screen-item:focus-visible img{transform:translateY(-7px) scale(1.035);filter:brightness(1.12);border-color:#ff5968;box-shadow:0 24px 55px #000b,0 0 28px #f3263850}
+    .screen-tooltip{position:absolute;inset:auto 10px 14px;z-index:2;padding:10px 12px;border:1px solid #ffffff28;border-radius:12px;background:#100e16d9;color:#fff;font-size:12px;font-weight:700;text-align:center;backdrop-filter:blur(12px);opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
+    .screen-item:hover .screen-tooltip,.screen-item:focus-visible .screen-tooltip{opacity:1;transform:translateY(0)}
+    .screen-item:focus-visible{outline:2px solid #ff5968;outline-offset:5px}
+    .gallery-lightbox{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:28px;background:rgba(4,4,8,.94);backdrop-filter:blur(18px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+    .gallery-lightbox.is-open{opacity:1;visibility:visible}
+    .gallery-lightbox__stage{position:relative;display:flex;align-items:center;justify-content:center;width:min(100%,1100px);height:min(82vh,820px)}
+    .gallery-lightbox__image{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:16px;border:1px solid #ffffff25;box-shadow:0 25px 100px #000;transform:scale(.94);transition:transform .35s cubic-bezier(.2,.8,.2,1);user-select:none}
+    .gallery-lightbox.is-open .gallery-lightbox__image{transform:scale(1)}
+    .gallery-lightbox__close,.gallery-lightbox__nav{position:absolute;display:grid;place-items:center;border:1px solid #ffffff28;background:#17151ddd;color:#fff;cursor:pointer;backdrop-filter:blur(12px);transition:.2s}
+    .gallery-lightbox__close:hover,.gallery-lightbox__nav:hover{background:#f32638;border-color:#ff6472;transform:scale(1.06)}
+    .gallery-lightbox__close{top:22px;right:22px;width:46px;height:46px;border-radius:50%;font-size:27px;z-index:2}
+    .gallery-lightbox__nav{top:50%;width:52px;height:52px;border-radius:50%;font-size:28px;transform:translateY(-50%)}
+    .gallery-lightbox__nav:hover{transform:translateY(-50%) scale(1.06)}
+    .gallery-lightbox__prev{right:22px}.gallery-lightbox__next{left:22px}
+    .gallery-lightbox__counter{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);padding:8px 15px;border:1px solid #ffffff20;border-radius:30px;background:#17151ddd;color:#eee;font-size:13px;direction:ltr;backdrop-filter:blur(12px)}
+    .gallery-lightbox__hint{position:absolute;bottom:20px;right:28px;color:#aaa;font-size:11px}
+    body.gallery-lock{overflow:hidden}
+    @media(max-width:800px){.screens .screen-item img{height:300px}.gallery-lightbox{padding:18px}.gallery-lightbox__stage{height:76vh}.gallery-lightbox__nav{width:44px;height:44px}.gallery-lightbox__prev{right:8px}.gallery-lightbox__next{left:8px}.gallery-lightbox__hint{display:none}}
+    @media(max-width:480px){.screens .screen-item img{height:245px}.gallery-lightbox__stage{height:72vh}.gallery-lightbox__close{top:12px;right:12px;width:42px;height:42px}.gallery-lightbox__counter{bottom:12px}}
+    @media(prefers-reduced-motion:reduce){.screens .screen-item img,.screen-tooltip,.gallery-lightbox,.gallery-lightbox__image{transition:none}}
+
+
+    /* پیشنهادهای دیگر از خانواده سرگرمی سینامو */
+    .brands-section{padding:48px 0 34px}
+    .brands-shell{position:relative;overflow:hidden;padding:34px;border:1px solid #ffffff18;border-radius:28px;background:linear-gradient(125deg,#17151e,#111016 65%);box-shadow:0 22px 65px #0005}
+    .brands-shell:before{content:"";position:absolute;width:420px;height:260px;left:-150px;top:-150px;background:#a7193430;filter:blur(75px);pointer-events:none}
+    .brands-heading{position:relative;text-align:center;margin:0 auto 27px;max-width:720px}
+    .brands-heading .kicker{color:#ff6878;letter-spacing:1.5px}
+    .brands-heading h2{font-size:clamp(25px,4vw,36px);margin:10px 0 8px}
+    .brands-heading p{color:#bcb8c4;line-height:2;margin:0;font-size:14px}
+    .brands-grid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+    .brand-card{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;min-width:0;padding:19px;border:1px solid #ffffff18;border-radius:19px;background:#ffffff07;transition:transform .28s,border-color .28s,background .28s}
+    .brand-card.animaro{background:linear-gradient(115deg,#7441a51c,#ffffff06)}
+    .brand-card.filmora{background:linear-gradient(115deg,#b51e361c,#ffffff06)}
+    .brand-card:hover{transform:translateY(-4px);border-color:#ffffff45;background-color:#ffffff0d}
+    .brand-mark{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border-radius:16px;color:#fff;font-size:25px;font-weight:900;box-shadow:0 10px 24px #0005}
+    .animaro .brand-mark{background:linear-gradient(145deg,#a65bea,#6131a2)}
+    .filmora .brand-mark{background:linear-gradient(145deg,#ff5265,#a90e2b)}
+    .brand-copy{flex:1;min-width:0}
+    .brand-name{margin:0 0 3px;font-size:19px;font-weight:900}
+    .brand-subtitle{margin:0;color:#d0cbd5;font-size:12px}
+    .brand-description{margin:7px 0 0;color:#aaa6b2;font-size:11px;line-height:1.9}
+    .brand-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;min-height:39px;padding:0 13px;border-radius:11px;color:#fff;font-size:11px;font-weight:800;white-space:nowrap;transition:filter .2s,transform .2s}
+    .animaro .brand-link{background:linear-gradient(120deg,#9250d0,#6335a0)}
+    .filmora .brand-link{background:linear-gradient(120deg,#e83c52,#a9142d)}
+    .brand-link:hover{filter:brightness(1.15);transform:translateY(-2px)}
+    .brands-footnote{position:relative;margin:20px 0 0;text-align:center;color:#85818e;font-size:11px}
+    @media(max-width:760px){.brands-section{padding:30px 0 20px}.brands-shell{padding:25px 18px;border-radius:23px}.brands-grid{grid-template-columns:1fr;gap:11px}.brand-card{padding:16px}.brand-description{font-size:11px}}
+    @media(max-width:390px){.brand-card{flex-wrap:wrap}.brand-copy{min-width:calc(100% - 75px)}.brand-link{margin-right:70px}}
+
   </style>
 </head>
 <body>
   <header class="wrap nav">
     <a class="brand" href="#"><img src="https://play-lh.googleusercontent.com/49NYcY2Te70CmZfSwo1Q8iqD-AcrV7PEapzDWKNzkQy5Old6-GxbzvXW3XW8QUlfsWLqnH-hPKD4niLcoJq5GA=w240-h240" alt="لوگوی سینامو"><span>سینامو<small>CINAMO</small></span></a>
-    <nav class="navlinks"><a href="#features">امکانات</a><a href="#screens">تصاویر برنامه</a><a href="#faq">سؤالات متداول</a><a href="#download">دریافت برنامه</a></nav>
-    <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.developerkashefsinamo.sinamo" target="_blank" rel="noopener">دریافت سینامو ↗</a>
+    <nav class="navlinks"><a href="#destinations">انیمارو و فیلمورا</a><a href="#features">امکانات</a><a href="#screens">تصاویر برنامه</a><a href="#faq">سؤالات متداول</a><a href="#download">دریافت برنامه</a></nav>
+    <a class="btn btn-primary" href="https://sinamo.tiktokfilm.ir" target="_blank" rel="noopener">ورود به وبسایت ↗</a>
   </header>
 
   <main>
     <section class="wrap hero">
       <div>
         <div class="eyebrow">✦ دنیای سرگرمی در جیب شما</div>
-        <h1>قصه بعدی‌ات را<br><span>پیدا کن!</span></h1>
+        <h2>سینامو<br><span>اپلیکیشن فیلم، سریال و انیمیشن</span></h2>
         <p class="lead">با سینامو وارد دنیای فیلم و سریال شو؛ از آثار هیجان‌انگیز تا داستان‌های عاشقانه و کمدی. انتخاب کن، آنلاین تماشا کن یا برای بعد دانلود کن.</p>
         <div class="actions">
           <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.developerkashefsinamo.sinamo" target="_blank" rel="noopener">▶ دانلود از گوگل‌پلی</a>
-          <a class="btn btn-ghost" href="#screens">مشاهده تصاویر برنامه</a>
+          <a class="btn btn-ghost" href="https://sinamo.tiktokfilm.ir">ورود به وبسایت</a>
         </div>
         <div class="meta"><span>🎬 <b>فیلم و سریال</b></span><span>📥 <b>تماشای آفلاین</b></span><span>✨ <b>محتوای به‌روز</b></span></div>
         <div class="rating-strip">
@@ -95,12 +155,44 @@
       </div>
     </section>
 
+
+    <section class="wrap brands-section reveal" id="destinations" aria-label="دیگر وب‌سایت‌های مجموعه">
+      <div class="brands-shell">
+        <div class="brands-heading">
+          <div class="kicker">✦ از خانواده سرگرمی سینامو</div>
+          <h2>سینامو فقط شروع ماجراست!</h2>
+          <p>ماجراجویی‌ات رو متوقف نکن! در کنار سینامو، به دو مقصد دیگه از مجموعه ما هم سر بزن و دنیای سرگرمی‌ات رو گسترده‌تر کن.</p>
+        </div>
+        <div class="brands-grid">
+          <article class="brand-card animaro">
+            <div class="brand-mark" aria-hidden="true">✦</div>
+            <div class="brand-copy">
+              <h3 class="brand-name">انیمارو</h3>
+              <p class="brand-subtitle">بانک انیمیشن و کارتون</p>
+              <p class="brand-description">اگه عاشق دنیای انیمیشن و کارتون هستی، اینجا رو از دست نده!</p>
+            </div>
+            <a class="brand-link" href="http://animaro.tiktokfilm.ir/" target="_blank" rel="noopener noreferrer">یه سر بزن <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="brand-card filmora">
+            <div class="brand-mark" aria-hidden="true">▶</div>
+            <div class="brand-copy">
+              <h3 class="brand-name">فیلمورا</h3>
+              <p class="brand-subtitle">بانک فیلم و سریال</p>
+              <p class="brand-description">برای کشف دنیای دیگری از فیلم و سریال، فیلمورا هم منتظرته!</p>
+            </div>
+            <a class="brand-link" href="http://filmora.tiktokfilm.ir/index.php" target="_blank" rel="noopener noreferrer">مشاهده فیلمورا <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+        <p class="brands-footnote">❤️ سه مقصد متفاوت، یک خانواده برای سرگرمی بیشتر</p>
+      </div>
+    </section>
+
     <section class="section reveal" id="features">
       <div class="wrap">
         <div class="section-head"><div class="kicker">CINAMO EXPERIENCE</div><h2>سرگرمی، به سادگی یک لمس</h2><p>همه‌چیز برای یک تجربه تماشای لذت‌بخش آماده است.</p></div>
         <div class="features">
-          <article class="feature reveal"><div class="ico">🎞️</div><h3>دنیایی از فیلم و سریال</h3><p>مجموعه‌ای متنوع از آثار ایرانی و خارجی، در ژانرهای مختلف و برای سلیقه‌های متفاوت.</p></article>
-          <article class="feature reveal"><div class="ico">🎙️</div><h3>دوبله‌های جذاب</h3><p>از تماشای آثار منتخب با دوبله‌های اختصاصی و تجربه‌ای دلنشین‌تر لذت ببر.</p></article>
+          <article class="feature reveal"><div class="ico">🎞️</div><h3>دنیایی از فیلم و سریال</h3><p>مجموعه‌ای متنوع از آثار ایرانی و خارجی، بیش از 40 هزار در ژانرهای مختلف و برای سلیقه‌های متفاوت.</p></article>
+          <article class="feature reveal"><div class="ico">🎙️</div><h3>دوبله و زیرنویس</h3><p>از تماشای آثار منتخب با دوبله‌ و زیرنویس اختصاصی و تجربه‌ای دلنشین‌تر لذت ببر.</p></article>
           <article class="feature reveal"><div class="ico">📥</div><h3>دانلود و تماشای آفلاین</h3><p>محتوای موردعلاقه‌ات را دانلود کن و هر زمان خواستی، حتی بدون اینترنت تماشا کن.</p></article>
           <article class="feature reveal"><div class="ico">🔄</div><h3>محتوای به‌روز</h3><p>با آثار تازه همراه باش و همیشه انتخاب‌های جدیدی برای تماشا داشته باش.</p></article>
           <article class="feature reveal"><div class="ico">🌍</div><h3>همراه تو، همه‌جا</h3><p>هر زمان و هرجا که خواستی، به دنیای سرگرمی خودت سر بزن.</p></article>
@@ -113,10 +205,14 @@
       <div class="wrap">
         <div class="section-head"><div class="kicker">TAKE A LOOK</div><h2>نگاهی به فضای سینامو</h2><p>چند قاب از تجربه‌ای که در انتظارت است.</p></div>
         <div class="screens">
-          <img src="https://play-lh.googleusercontent.com/FeoqibTK4jS7iN8mhtzHpneFhtN4hTPmq8wjik3YLspa5hbpXBlZJWplPfNFTqsIeN6rAVEUMKGGa5J9f4_a=w526-h296" alt="تصویر معرفی سینامو ۱" loading="lazy">
-          <img src="https://play-lh.googleusercontent.com/orqILXRTeD2Zpo5O6TIECyDPe9OIVrUv0XlrO96rh9QlUztmSCy0dQKCCU5NNI7YxCM-HEuEhS5zmlC2cJsHJJo=w526-h296" alt="تصویر معرفی سینامو ۲" loading="lazy">
-          <img src="https://play-lh.googleusercontent.com/XAIKbD1ST6wpAjSs4_JUCuOAkk7nF7PtLiYidVWP_NWEQWAiZeDQ7D9uL-J_TFBbg0bB887HkCaJ1-ohAibhBw=w526-h296" alt="تصویر معرفی سینامو ۳" loading="lazy">
-          <img src="https://play-lh.googleusercontent.com/P5N_tv8Md-WzZvV7CAbAUdyJ4ALNnDvZmDltcAttsSLehHGdSSngKEUkXjJf9Yq9FBhkEgrfhnJvhz7fNjcZLQ=w526-h296" alt="تصویر محیط برنامه سینامو" loading="lazy">
+          <img src="https://sinamoapp.ir/downlod/1.jpg" alt="تصویر معرفی سینامو ۱" loading="lazy">
+          <img src="https://sinamoapp.ir/downlod/2.jpg" alt="تصویر معرفی سینامو ۲" loading="lazy">
+          <img src="https://sinamoapp.ir/downlod/3.jpg" alt="تصویر معرفی سینامو ۳" loading="lazy">
+          <img src="https://sinamoapp.ir/downlod/4.jpg" alt="تصویر محیط برنامه سینامو" loading="lazy">
+		  <img src="https://sinamoapp.ir/downlod/5.jpg" alt="تصویر محیط برنامه سینامو" loading="lazy">
+		  <img src="https://sinamoapp.ir/downlod/6.jpg" alt="تصویر محیط برنامه سینامو" loading="lazy">
+		  <img src="https://sinamoapp.ir/downlod/7.jpg" alt="تصویر محیط برنامه سینامو" loading="lazy">
+		  <img src="https://sinamoapp.ir/downlod/8.jpg" alt="تصویر محیط برنامه سینامو" loading="lazy">
         </div>
       </div>
     </section>
@@ -151,6 +247,96 @@
       });
     }, {threshold: 0.12});
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // تبدیل ۸ تصویر بخش گالری به اسلایدر بزرگ‌نمایی
+    const galleryImages = [...document.querySelectorAll('#screens .screens img')];
+    const lightbox = document.createElement('div');
+    lightbox.className = 'gallery-lightbox';
+    lightbox.setAttribute('role', 'dialog');
+    lightbox.setAttribute('aria-modal', 'true');
+    lightbox.setAttribute('aria-label', 'نمایش بزرگ تصاویر سینامو');
+    lightbox.innerHTML = `
+      <button class="gallery-lightbox__close" type="button" aria-label="بستن">×</button>
+      <button class="gallery-lightbox__nav gallery-lightbox__prev" type="button" aria-label="تصویر قبلی">‹</button>
+      <div class="gallery-lightbox__stage"><img class="gallery-lightbox__image" alt=""></div>
+      <button class="gallery-lightbox__nav gallery-lightbox__next" type="button" aria-label="تصویر بعدی">›</button>
+      <div class="gallery-lightbox__counter" aria-live="polite"></div>
+      <div class="gallery-lightbox__hint">برای جابه‌جایی از کلیدهای ← و → استفاده کنید</div>`;
+    document.body.appendChild(lightbox);
+
+    const lightboxImage = lightbox.querySelector('.gallery-lightbox__image');
+    const counter = lightbox.querySelector('.gallery-lightbox__counter');
+    const closeButton = lightbox.querySelector('.gallery-lightbox__close');
+    let activeImageIndex = 0;
+    let lastFocusedElement = null;
+    let touchStartX = 0;
+
+    galleryImages.forEach((img, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'screen-item';
+      button.setAttribute('aria-label', `بزرگنمایی تصویر ${index + 1}`);
+      img.parentNode.insertBefore(button, img);
+      button.appendChild(img);
+      const tooltip = document.createElement('span');
+      tooltip.className = 'screen-tooltip';
+      tooltip.textContent = '⌕ برای بزرگنمایی کلیک کنید';
+      button.appendChild(tooltip);
+      button.addEventListener('click', () => openGallery(index));
+    });
+
+    function showGalleryImage(index) {
+      activeImageIndex = (index + galleryImages.length) % galleryImages.length;
+      const current = galleryImages[activeImageIndex];
+      lightboxImage.src = current.currentSrc || current.src;
+      lightboxImage.alt = current.alt || `تصویر ${activeImageIndex + 1} سینامو`;
+      counter.textContent = `${activeImageIndex + 1} / ${galleryImages.length}`;
+    }
+
+    function openGallery(index) {
+      lastFocusedElement = document.activeElement;
+      showGalleryImage(index);
+      lightbox.classList.add('is-open');
+      document.body.classList.add('gallery-lock');
+      closeButton.focus();
+    }
+
+    function closeGallery() {
+      lightbox.classList.remove('is-open');
+      document.body.classList.remove('gallery-lock');
+      if (lastFocusedElement) lastFocusedElement.focus();
+    }
+
+    function nextGalleryImage() { showGalleryImage(activeImageIndex + 1); }
+    function previousGalleryImage() { showGalleryImage(activeImageIndex - 1); }
+
+    closeButton.addEventListener('click', closeGallery);
+    lightbox.querySelector('.gallery-lightbox__next').addEventListener('click', nextGalleryImage);
+    lightbox.querySelector('.gallery-lightbox__prev').addEventListener('click', previousGalleryImage);
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox) closeGallery();
+    });
+
+    document.addEventListener('keydown', event => {
+      if (!lightbox.classList.contains('is-open')) return;
+      if (event.key === 'Escape') closeGallery();
+      if (event.key === 'ArrowRight') previousGalleryImage();
+      if (event.key === 'ArrowLeft') nextGalleryImage();
+    });
+
+    lightbox.addEventListener('touchstart', event => {
+      touchStartX = event.changedTouches[0].screenX;
+    }, {passive:true});
+    lightbox.addEventListener('touchend', event => {
+      const deltaX = event.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(deltaX) > 45) {
+        deltaX > 0 ? previousGalleryImage() : nextGalleryImage();
+      }
+    }, {passive:true});
+
   </script>
+  <script type="text/javascript">
+  !function(){var i="ldDEQR",d=document,g=d.createElement("script"),s="https://www.goftino.com/widget/"+i,l=localStorage.getItem("goftino_"+i);g.type="text/javascript",g.async=!0,g.src=l?s+"?o="+l:s;d.getElementsByTagName("head")[0].appendChild(g);}();
+</script>
 </body>
 </html>
